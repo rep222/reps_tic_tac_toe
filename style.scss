@@ -1,0 +1,32 @@
+* {
+    box-sizing: border-box;
+    padding: 0;
+    margin: 0;
+    border: 0;
+}
+
+body {
+    height: 100vh;
+    background-color: aliceblue;
+
+    .container {
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        padding: 1rem;
+        margin: 1rem;
+        gap: 2rem;
+        .turn {
+            
+        }
+        .board {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(100px, 250px));
+            .cell{
+            aspect-ratio: 1 / 1;
+            border: 1px solid black;
+            }
+        }
+    }
+}
