@@ -1,32 +1,89 @@
+$bg-color: #FAD691;
+$card-color: #ED775A;
+$accent-color: #E4004B;
+$lines-color: #C9CDCF;
 * {
     box-sizing: border-box;
     padding: 0;
     margin: 0;
-    border: 0;
 }
-
 body {
     height: 100vh;
     background-color: aliceblue;
-
+    font-family: "arvo", serif;
+    font-weight: 700;
+    font-style: italic;
+    background-color: $bg-color;
+    color: $accent-color;
     .container {
         display: flex;
         flex-direction: column;
         justify-content: center;
         align-items: center;
         padding: 1rem;
-        margin: 1rem;
         gap: 2rem;
         .turn {
-            
+            font-size: 4rem;
+            text-align: center;
         }
         .board {
             display: grid;
             grid-template-columns: repeat(3, minmax(100px, 250px));
+            gap: 1rem;
             .cell{
+            background-color: $card-color;
+            border-radius: 10px;
+            border: 2px solid $accent-color;
             aspect-ratio: 1 / 1;
-            border: 1px solid black;
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+            &:hover{
+                transform: scale(1.05);
+                box-shadow: 0 8px 20px rgba(0, 0, 0, 0.25);
+            }
+            svg {
+                color: $lines-color;
+                width: 90px;
+                height: 90px;
+            }
             }
         }
+         dialog {
+            border: none;
+            border-radius: 20px;
+            padding: 2rem;
+            background-color: $card-color;
+            color: $accent-color;
+            font-size: 1.5rem;
+            text-align: center;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.25);
+            margin: auto;
+
+            p.message {
+                margin-bottom: 1.5rem;
+            }
+
+            form {
+                display: flex;
+                justify-content: center;
+
+                button {
+                padding: 0.6rem 1.5rem;
+                font-size: 1.2rem;
+                font-weight: bold;
+                border: 2px solid $accent-color;
+                border-radius: 10px;
+                background-color: $bg-color;
+                color: $accent-color;
+                cursor: pointer;
+                transition: all 0.2s ease-in-out;
+
+                &:hover {
+                    background-color: $accent-color;
+                    color: $bg-color;
+                    transform: scale(1.05);
+                }
+                }
+            }
+            }
     }
 }

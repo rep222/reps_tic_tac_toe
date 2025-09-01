@@ -2,12 +2,16 @@
   box-sizing: border-box;
   padding: 0;
   margin: 0;
-  border: 0;
 }
 
 body {
   height: 100vh;
   background-color: aliceblue;
+  font-family: "arvo", serif;
+  font-weight: 700;
+  font-style: italic;
+  background-color: #FAD691;
+  color: #E4004B;
 }
 body .container {
   display: flex;
@@ -15,14 +19,64 @@ body .container {
   justify-content: center;
   align-items: center;
   padding: 1rem;
-  margin: 1rem;
   gap: 2rem;
+}
+body .container .turn {
+  font-size: 4rem;
+  text-align: center;
 }
 body .container .board {
   display: grid;
   grid-template-columns: repeat(3, minmax(100px, 250px));
+  gap: 1rem;
 }
 body .container .board .cell {
+  background-color: #ED775A;
+  border-radius: 10px;
+  border: 2px solid #E4004B;
   aspect-ratio: 1/1;
-  border: 1px solid black;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+body .container .board .cell:hover {
+  transform: scale(1.05);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.25);
+}
+body .container .board .cell svg {
+  color: #C9CDCF;
+  width: 90px;
+  height: 90px;
+}
+body .container dialog {
+  border: none;
+  border-radius: 20px;
+  padding: 2rem;
+  background-color: #ED775A;
+  color: #E4004B;
+  font-size: 1.5rem;
+  text-align: center;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.25);
+  margin: auto;
+}
+body .container dialog p.message {
+  margin-bottom: 1.5rem;
+}
+body .container dialog form {
+  display: flex;
+  justify-content: center;
+}
+body .container dialog form button {
+  padding: 0.6rem 1.5rem;
+  font-size: 1.2rem;
+  font-weight: bold;
+  border: 2px solid #E4004B;
+  border-radius: 10px;
+  background-color: #FAD691;
+  color: #E4004B;
+  cursor: pointer;
+  transition: all 0.2s ease-in-out;
+}
+body .container dialog form button:hover {
+  background-color: #E4004B;
+  color: #FAD691;
+  transform: scale(1.05);
 }/*# sourceMappingURL=style.css.map */
